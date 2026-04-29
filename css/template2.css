@@ -1,0 +1,152 @@
+/* =========================================
+   TEMPLATE 2 – EXECUTIVE PRO (Single Column)
+   ========================================= */
+
+/* === Resume Wrapper === */
+.resume-t2 {
+  background: #fff;
+  width: 100%;
+  max-width: 720px;
+  min-height: 950px;
+  font-family: 'Inter', 'Georgia', serif;
+  font-size: 13px;
+  color: #222;
+  line-height: 1.55;
+  border-radius: 6px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  padding: 48px 52px;
+  box-sizing: border-box;
+}
+
+/* === THEMES === */
+.resume-t2.theme-purple  { --tc: #4a5568; --accent: #2d3748; }
+.resume-t2.theme-green   { --tc: #276749; --accent: #22543d; }
+.resume-t2.theme-cyan    { --tc: #086f83; --accent: #065666; }
+.resume-t2.theme-gray    { --tc: #4a5568; --accent: #2d3748; }
+.resume-t2.theme-red     { --tc: #9b2c2c; --accent: #742a2a; }
+.resume-t2.theme-orange  { --tc: #9c4221; --accent: #7b341e; }
+.resume-t2.theme-pink    { --tc: #97266d; --accent: #702459; }
+
+/* === HEADER === */
+.t2-header { text-align: center; margin-bottom: 12px; }
+.t2-name {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #1a202c;
+  margin-bottom: 8px;
+}
+.t2-contact-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 11.5px;
+  color: #555;
+}
+.t2-contact-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.t2-contact-row i { color: var(--tc, #4a5568); font-size: 10px; }
+.t2-divider {
+  border: none;
+  border-top: 1.5px solid #c4c4c4;
+  margin: 14px 0 18px;
+}
+
+/* === SECTIONS === */
+.t2-section { margin-bottom: 20px; }
+.t2-section-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #1a202c;
+  border-bottom: 1.5px solid #c4c4c4;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+
+/* === PROFESSIONAL SUMMARY === */
+.t2-summary-text {
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.65;
+}
+
+/* === EXPERIENCE ENTRY === */
+.t2-exp-entry { margin-bottom: 16px; }
+.t2-exp-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 1px;
+}
+.t2-exp-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1a202c;
+}
+.t2-exp-meta {
+  font-size: 11px;
+  color: #666;
+  font-style: italic;
+  text-align: right;
+  flex-shrink: 0;
+}
+.t2-exp-company {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tc, #4a5568);
+  margin-bottom: 4px;
+}
+.t2-exp-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+}
+.t2-exp-bullets li {
+  font-size: 12px;
+  color: #333;
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 2px;
+  line-height: 1.5;
+}
+.t2-exp-bullets li::before {
+  content: '·';
+  position: absolute;
+  left: 3px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* === EDUCATION === */
+.t2-edu-entry { margin-bottom: 12px; }
+.t2-edu-degree {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 2px;
+}
+.t2-edu-school {
+  font-size: 12px;
+  color: var(--tc, #4a5568);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.t2-edu-school span { color: #888; font-size: 11px; }
+
+/* === SKILLS (Grouped by Category) === */
+.t2-skill-group { margin-bottom: 8px; font-size: 12px; color: #333; line-height: 1.55; }
+.t2-skill-category { font-weight: 700; color: #1a202c; }
+
+/* === EMPTY STATE === */
+.t2-empty { font-size: 11.5px; color: #bbb; font-style: italic; }

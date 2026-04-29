@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumegen – ATS Score Checker</title>
+  <meta name="description" content="Check how well your resume scores against Applicant Tracking Systems. Get keyword match, skills, formatting and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/ats.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body class="ats-page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span> Resumegen</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="index.html#templates" class="nav-link">Templates</a></li>
+        <li><a href="ats.html" class="nav-link active">ATS Checker</a></li>
+        <li><button id="themeToggleBtn" class="nav-link theme-toggle" aria-label="Toggle dark mode" style="font-size:16px"><i id="themeIcon" class="fas fa-moon"></i></button></li>
+        <li><a href="index.html#contact" class="nav-link nav-contact-btn">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="ats-hero">
+    <div class="ats-hero-inner">
+      <div class="ats-hero-badge"><i class="fas fa-robot"></i> ATS Score Checker</div>
+      <h1 class="ats-hero-title">Will Your Resume Pass <span class="gradient-text">the ATS?</span></h1>
+      <p class="ats-hero-sub">
+        Paste your resume and a job description below. Our engine analyses keyword density,
+        skills alignment, section completeness, quantified achievements and more — just like real-world ATS software.
+      </p>
+      <div class="ats-stats-row">
+        <div class="ats-stat"><i class="fas fa-key"></i> Keyword Extraction</div>
+        <div class="ats-stat"><i class="fas fa-tools"></i> Skills Detection</div>
+        <div class="ats-stat"><i class="fas fa-list-check"></i> Section Audit</div>
+        <div class="ats-stat"><i class="fas fa-chart-line"></i> Quantification Check</div>
+        <div class="ats-stat"><i class="fas fa-bolt"></i> Action Verbs</div>
+        <div class="ats-stat"><i class="fas fa-file-alt"></i> Format Score</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INPUT SECTION -->
+  <section class="ats-inputs" id="atsInputs">
+    <div class="ats-inputs-container">
+      <div class="ats-input-card" id="resumeCard">
+        <div class="aic-header">
+          <div class="aic-icon purple"><i class="fas fa-file-user"></i></div>
+          <div>
+            <h2 class="aic-title">Your Resume</h2>
+            <p class="aic-sub">Paste the full text of your resume</p>
+          </div>
+          <button class="aic-clear" onclick="clearField('resumeText')" title="Clear"><i class="fas fa-times"></i></button>
+        </div>
+        <textarea id="resumeText" class="ats-textarea" placeholder="Paste your resume text here...
+
+Example:
+John Doe
+Software Engineer | john@email.com | +1-555-0100
+
+SUMMARY
+Experienced software engineer with 5+ years building scalable web applications...
+
+EXPERIENCE
+Senior Developer – Acme Corp (2020–Present)
+• Increased API performance by 40% through query optimization
+• Led a team of 6 engineers...
+
+SKILLS
+JavaScript, React, Node.js, Python, AWS, Docker...
+
+EDUCATION
+B.Sc. Computer Science – MIT, 2019"></textarea>
+        <div class="aic-footer">
+          <span id="resumeWordCount" class="word-count">0 words</span>
+          <button class="btn-ghost" onclick="loadSampleResume()"><i class="fas fa-magic"></i> Load Sample</button>
+        </div>
+      </div>
+
+      <div class="ats-input-divider">
+        <div class="divider-vs">VS</div>
+      </div>
+
+      <div class="ats-input-card" id="jdCard">
+        <div class="aic-header">
+          <div class="aic-icon green"><i class="fas fa-briefcase"></i></div>
+          <div>
+            <h2 class="aic-title">Job Description</h2>
+            <p class="aic-sub">Paste the full job posting text</p>
+          </div>
+          <button class="aic-clear" onclick="clearField('jdText')" title="Clear"><i class="fas fa-times"></i></button>
+        </div>
+        <textarea id="jdText" class="ats-textarea" placeholder="Paste the job description here...
+
+Example:
+Senior Software Engineer – TechCorp
+
+We are looking for an experienced Software Engineer to join our team.
+
+Requirements:
+• 5+ years of experience in software development
+• Strong proficiency in JavaScript, React, and Node.js
+• Experience with AWS cloud services and Docker
+• Familiarity with CI/CD pipelines and Git workflows
+• Bachelor's degree in Computer Science or related field
+• Excellent communication and teamwork skills..."></textarea>
+        <div class="aic-footer">
+          <span id="jdWordCount" class="word-count">0 words</span>
+          <button class="btn-ghost" onclick="loadSampleJD()"><i class="fas fa-magic"></i> Load Sample</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ats-analyze-row">
+      <button class="btn-analyze" id="analyzeBtn" onclick="runAnalysis()">
+        <i class="fas fa-search-plus"></i>
+        <span>Analyze My Resume</span>
+        <div class="btn-shimmer"></div>
+      </button>
+      <p class="analyze-note"><i class="fas fa-lock"></i> Your data never leaves your browser</p>
+    </div>
+  </section>
+
+  <!-- RESULTS SECTION (hidden until analysis) -->
+  <section class="ats-results hidden" id="atsResults">
+
+    <!-- Overall Score -->
+    <div class="results-header">
+      <div class="results-container">
+        <div class="overall-score-card" id="overallScoreCard">
+          <div class="osc-left">
+            <div class="score-gauge-wrap">
+              <svg class="score-gauge" viewBox="0 0 200 200" id="scoreGaugeSvg">
+                <circle class="gauge-bg"   cx="100" cy="100" r="80" />
+                <circle class="gauge-fill" cx="100" cy="100" r="80" id="gaugeFill" />
+              </svg>
+              <div class="score-center">
+                <div class="score-number" id="scoreNumber">0</div>
+                <div class="score-label">/ 100</div>
+              </div>
+            </div>
+          </div>
+          <div class="osc-right">
+            <div class="score-grade" id="scoreGrade">—</div>
+            <div class="score-verdict" id="scoreVerdict">Run the analysis to see your score</div>
+            <div class="score-tips" id="scoreTips"></div>
+            <div class="score-actions">
+              <a href="index.html#templates" class="btn btn-primary btn-sm">
+                <i class="fas fa-edit"></i> Improve Resume
+              </a>
+              <button class="btn btn-outline btn-sm" onclick="reAnalyze()">
+                <i class="fas fa-redo"></i> Re-analyze
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Breakdown -->
+    <div class="results-body">
+      <div class="results-container results-grid">
+
+        <!-- Left Column -->
+        <div class="results-col">
+
+          <!-- Score Breakdown -->
+          <div class="result-panel" id="panelBreakdown">
+            <h3 class="rp-title"><i class="fas fa-chart-bar"></i> Score Breakdown</h3>
+            <div class="breakdown-list" id="breakdownList"></div>
+          </div>
+
+          <!-- Matched Keywords -->
+          <div class="result-panel" id="panelMatched">
+            <h3 class="rp-title matched-title">
+              <i class="fas fa-check-circle"></i> Matched Keywords
+              <span class="rp-count" id="matchedCount">0</span>
+            </h3>
+            <div class="keyword-cloud" id="matchedKeywords"></div>
+          </div>
+
+          <!-- Missing Keywords -->
+          <div class="result-panel" id="panelMissing">
+            <h3 class="rp-title missing-title">
+              <i class="fas fa-times-circle"></i> Missing Keywords
+              <span class="rp-count missing-count" id="missingCount">0</span>
+            </h3>
+            <div class="keyword-cloud" id="missingKeywords"></div>
+          </div>
+
+        </div>
+
+        <!-- Right Column -->
+        <div class="results-col">
+
+          <!-- Section Completeness -->
+          <div class="result-panel" id="panelSections">
+            <h3 class="rp-title"><i class="fas fa-list-check"></i> Section Completeness</h3>
+            <div id="sectionChecklist"></div>
+          </div>
+
+          <!-- Skills Gap -->
+          <div class="result-panel" id="panelSkills">
+            <h3 class="rp-title"><i class="fas fa-tools"></i> Skills Analysis</h3>
+            <div class="skills-split" id="skillsSplit"></div>
+          </div>
+
+          <!-- Suggestions -->
+          <div class="result-panel suggestions-panel" id="panelSuggestions">
+            <h3 class="rp-title"><i class="fas fa-lightbulb"></i> Improvement Suggestions</h3>
+            <div id="suggestionsList"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="ats-how" id="atsHow">
+    <div class="ats-how-container">
+      <div class="section-header">
+        <h2 class="section-title">How ATS Systems Work</h2>
+        <p class="section-subtitle">Understanding the filters your resume must pass</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-num">01</div>
+          <div class="how-icon"><i class="fas fa-file-import"></i></div>
+          <h4>Resume Parsing</h4>
+          <p>ATS extracts text from your resume and organizes it into structured fields — name, contact, experience, education, skills.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">02</div>
+          <div class="how-icon"><i class="fas fa-key"></i></div>
+          <h4>Keyword Matching</h4>
+          <p>The system compares your resume against the job description to find exact and semantic matches of required terms.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">03</div>
+          <div class="how-icon"><i class="fas fa-star-half-alt"></i></div>
+          <h4>Scoring & Ranking</h4>
+          <p>Resumes are ranked by score. Only those above a threshold (usually 70%) are forwarded to human recruiters.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-num">04</div>
+          <div class="how-icon"><i class="fas fa-user-check"></i></div>
+          <h4>Human Review</h4>
+          <p>A recruiter reviews only the top-scoring resumes, often spending less than 10 seconds on each at first glance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span> Resumegen</a>
+        <p>Build and optimize your resume for free.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="builder.html">Classic Pro</a>
+        <a href="template2.html">Executive Pro</a>
+        <a href="template3.html">Modern Sidebar</a>
+        <a href="ats.html">ATS Checker</a>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <a href="ats.html#atsHow">How ATS Works</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Resumegen. Made with <i class="fas fa-heart" style="color:#805ad5"></i> for job seekers.</p>
+    </div>
+  </footer>
+
+  <script src="js/ats.js"></script>
+</body>
+</html>

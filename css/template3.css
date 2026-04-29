@@ -1,0 +1,202 @@
+/* =========================================
+   TEMPLATE 3 – MODERN SIDEBAR
+   ========================================= */
+
+/* === Resume Wrapper === */
+.resume-t3 {
+  background: #fff;
+  width: 100%;
+  max-width: 720px;
+  min-height: 950px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  color: #1a202c;
+  line-height: 1.55;
+  border-radius: 10px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* === THEMES === */
+.resume-t3.theme-purple { --tc: #805ad5; --tc-dark: #553c9a; --tc-text: #fff; }
+.resume-t3.theme-green  { --tc: #38a169; --tc-dark: #276749; --tc-text: #fff; }
+.resume-t3.theme-cyan   { --tc: #00b5d8; --tc-dark: #086f83; --tc-text: #fff; }
+.resume-t3.theme-gray   { --tc: #4a5568; --tc-dark: #2d3748; --tc-text: #fff; }
+.resume-t3.theme-red    { --tc: #e53e3e; --tc-dark: #9b2c2c; --tc-text: #fff; }
+.resume-t3.theme-orange { --tc: #dd6b20; --tc-dark: #9c4221; --tc-text: #fff; }
+.resume-t3.theme-pink   { --tc: #d53f8c; --tc-dark: #97266d; --tc-text: #fff; }
+
+/* === SIDEBAR === */
+.t3-sidebar {
+  background: var(--tc, #805ad5);
+  color: var(--tc-text, #fff);
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.t3-photo-wrap { text-align: center; }
+.t3-photo {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255,255,255,0.6);
+  margin: 0 auto 10px;
+  display: block;
+}
+.t3-photo-placeholder {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: 3px dashed rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  font-size: 28px;
+  color: rgba(255,255,255,0.6);
+}
+.t3-sidebar-name {
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+.t3-sidebar-role {
+  font-size: 11px;
+  text-align: center;
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+/* === SIDEBAR SECTIONS === */
+.t3-sb-section { }
+.t3-sb-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+/* Contact in sidebar */
+.t3-contact-list { display: flex; flex-direction: column; gap: 7px; }
+.t3-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.9);
+  word-break: break-all;
+}
+.t3-contact-item i {
+  font-size: 11px;
+  opacity: 0.75;
+  margin-top: 1px;
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+}
+
+/* Skills with level bars */
+.t3-skill-item { margin-bottom: 8px; }
+.t3-skill-name { font-size: 11px; color: rgba(255,255,255,0.9); margin-bottom: 3px; }
+.t3-skill-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.t3-skill-fill {
+  height: 100%;
+  background: rgba(255,255,255,0.8);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* Languages */
+.t3-lang-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 5px;
+}
+.t3-lang-level {
+  font-size: 10px;
+  background: rgba(255,255,255,0.2);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* Interests */
+.t3-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.t3-interest-tag {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* === MAIN CONTENT === */
+.t3-main { padding: 28px 28px 28px 24px; }
+
+.t3-main-section { margin-bottom: 22px; }
+.t3-main-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--tc, #805ad5);
+  border-bottom: 2px solid var(--tc, #805ad5);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+
+/* Profile/About */
+.t3-profile-text {
+  font-size: 12px;
+  color: #4a5568;
+  line-height: 1.65;
+}
+
+/* Experience */
+.t3-exp-entry { margin-bottom: 14px; }
+.t3-exp-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px; margin-bottom: 2px; }
+.t3-exp-title { font-size: 13px; font-weight: 700; color: #1a202c; }
+.t3-exp-dates { font-size: 10.5px; color: #718096; flex-shrink: 0; }
+.t3-exp-company { font-size: 11.5px; color: var(--tc, #805ad5); font-weight: 600; margin-bottom: 4px; }
+.t3-exp-desc { font-size: 11.5px; color: #4a5568; line-height: 1.5; }
+
+/* Education */
+.t3-edu-entry { margin-bottom: 12px; }
+.t3-edu-degree { font-size: 13px; font-weight: 700; color: #1a202c; margin-bottom: 2px; }
+.t3-edu-school { font-size: 11.5px; color: var(--tc, #805ad5); font-weight: 500; }
+.t3-edu-years { font-size: 11px; color: #718096; }
+
+/* Projects */
+.t3-proj-entry { margin-bottom: 12px; }
+.t3-proj-name { font-size: 13px; font-weight: 700; color: #1a202c; display: flex; align-items: center; gap: 5px; margin-bottom: 2px; }
+.t3-proj-name a { color: inherit; text-decoration: none; }
+.t3-proj-name a:hover { color: var(--tc); }
+.t3-proj-name i { font-size: 9px; color: var(--tc); }
+.t3-proj-tech { font-size: 10.5px; color: var(--tc); font-weight: 500; margin-bottom: 3px; }
+.t3-proj-desc { font-size: 11.5px; color: #4a5568; }
+
+/* === EMPTY STATE === */
+.t3-empty { font-size: 11px; color: #bbb; font-style: italic; }

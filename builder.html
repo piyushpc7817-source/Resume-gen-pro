@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumegen – Builder Dashboard</title>
+  <meta name="description" content="Build your professional resume with Resumegen's interactive builder dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/builder.css" />
+  <link rel="stylesheet" href="css/resume.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body class="builder-page">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">✦</span> Resumegen
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link" id="navHome">Home</a></li>
+        <li><a href="index.html#templates" class="nav-link" id="navTemplates">Templates</a></li>
+        <li><a href="index.html#about" class="nav-link" id="navAbout">About</a></li>
+        <li><button id="themeToggleBtn" class="nav-link theme-toggle" aria-label="Toggle dark mode" style="font-size:16px"><i id="themeIcon" class="fas fa-moon"></i></button></li>
+        <li><a href="index.html#contact" class="nav-link nav-contact-btn" id="navContact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== BUILDER SECTION ===== -->
+  <section class="builder-section">
+    <div class="builder-header">
+      <h1 class="builder-title">Builder Dashboard</h1>
+      <p class="builder-subtitle">Fill in your details and download your resume</p>
+    </div>
+
+    <!-- Color Picker & Download -->
+    <div class="builder-toolbar" id="builderToolbar">
+      <div class="color-picker" id="colorPicker">
+        <button class="color-btn active" id="colorPurple" data-color="purple" style="background:#805ad5" aria-label="Purple theme"></button>
+        <button class="color-btn" id="colorGreen" data-color="green" style="background:#38a169" aria-label="Green theme"></button>
+        <button class="color-btn" id="colorCyan" data-color="cyan" style="background:#00b5d8" aria-label="Cyan theme"></button>
+        <button class="color-btn" id="colorGray" data-color="gray" style="background:#718096" aria-label="Gray theme"></button>
+        <button class="color-btn" id="colorRed" data-color="red" style="background:#e53e3e" aria-label="Red theme"></button>
+        <button class="color-btn" id="colorOrange" data-color="orange" style="background:#dd6b20" aria-label="Orange theme"></button>
+        <button class="color-btn" id="colorPink" data-color="pink" style="background:#d53f8c" aria-label="Pink theme"></button>
+      </div>
+      <button class="btn btn-primary" id="downloadBtn" onclick="downloadResume()">
+        <i class="fas fa-download"></i> Download
+      </button>
+    </div>
+
+    <!-- Main Builder Layout -->
+    <div class="builder-layout" id="builderLayout">
+
+      <!-- LEFT: Form Panel -->
+      <div class="form-panel" id="formPanel">
+
+        <!-- Tabs -->
+        <div class="tabs" id="tabsNav" role="tablist">
+          <button class="tab-btn active" id="tabAbout" data-tab="about" role="tab" aria-selected="true">About</button>
+          <button class="tab-btn" id="tabEducation" data-tab="education" role="tab" aria-selected="false">Education</button>
+          <button class="tab-btn" id="tabSkills" data-tab="skills" role="tab" aria-selected="false">Skills</button>
+          <button class="tab-btn" id="tabWork" data-tab="work" role="tab" aria-selected="false">Work</button>
+          <button class="tab-btn" id="tabProjects" data-tab="projects" role="tab" aria-selected="false">Projects</button>
+        </div>
+
+        <!-- Tab Content: About -->
+        <div class="tab-content active" id="tab-about">
+          <div class="upload-section">
+            <label for="photoInput" class="upload-btn" id="uploadLabel">
+              <i class="fas fa-cloud-upload-alt"></i> Upload Image
+            </label>
+            <input type="file" id="photoInput" accept="image/*" hidden />
+            <img id="photoPreview" class="photo-preview hidden" src="" alt="Profile photo" />
+            <button class="btn-ghost remove-photo hidden" id="removePhotoBtn" onclick="removePhoto()">
+              <i class="fas fa-times"></i> Remove
+            </button>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" placeholder="Full Name" />
+            </div>
+            <div class="form-group">
+              <label for="role">Role</label>
+              <input type="text" id="role" placeholder="e.g. Full Stack Developer" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <input type="text" id="address" placeholder="City, State" />
+            </div>
+            <div class="form-group">
+              <label for="linkedin">LinkedIn</label>
+              <input type="text" id="linkedin" placeholder="https://linkedin.com/in/..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Content: Education -->
+        <div class="tab-content" id="tab-education">
+          <div id="educationList"></div>
+          <button class="btn btn-outline btn-add" id="addEducationBtn" onclick="addEducation()">
+            <i class="fas fa-plus"></i> Add Education
+          </button>
+        </div>
+
+        <!-- Tab Content: Skills -->
+        <div class="tab-content" id="tab-skills">
+          <div id="skillsList"></div>
+          <div class="skill-input-row">
+            <input type="text" id="skillInput" placeholder="Add a skill (e.g. JavaScript)" />
+            <button class="btn btn-primary" id="addSkillBtn" onclick="addSkill()">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Content: Work -->
+        <div class="tab-content" id="tab-work">
+          <div id="workList"></div>
+          <button class="btn btn-outline btn-add" id="addWorkBtn" onclick="addWork()">
+            <i class="fas fa-plus"></i> Add Work Experience
+          </button>
+        </div>
+
+        <!-- Tab Content: Projects -->
+        <div class="tab-content" id="tab-projects">
+          <div id="projectsList"></div>
+          <button class="btn btn-outline btn-add" id="addProjectBtn" onclick="addProject()">
+            <i class="fas fa-plus"></i> Add Project
+          </button>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Resume Preview Panel -->
+      <div class="preview-panel" id="previewPanel">
+        <div id="resumePreview" class="resume theme-purple">
+
+          <!-- Resume Header -->
+          <div class="resume-header" id="resumeHeader">
+            <div class="resume-photo-wrapper" id="resumePhotoWrapper">
+              <img id="resumePhoto" src="" alt="Profile" class="resume-photo hidden" />
+            </div>
+            <div class="resume-identity" id="resumeIdentity">
+              <h2 id="previewName" class="resume-name">Your Name</h2>
+              <p id="previewRole" class="resume-role">Your Role</p>
+            </div>
+          </div>
+
+          <!-- Contact Bar -->
+          <div class="resume-contact-bar theme-bg" id="resumeContactBar">
+            <span id="previewEmail" class="contact-item hidden">
+              <i class="fas fa-envelope"></i> <span class="contact-val"></span>
+            </span>
+            <span id="previewPhone" class="contact-item hidden">
+              <i class="fas fa-phone"></i> <span class="contact-val"></span>
+            </span>
+            <span id="previewAddress" class="contact-item hidden">
+              <i class="fas fa-map-marker-alt"></i> <span class="contact-val"></span>
+            </span>
+            <span id="previewLinkedin" class="contact-item hidden">
+              <i class="fab fa-linkedin"></i> <span class="contact-val"></span>
+            </span>
+          </div>
+
+          <!-- Resume Body: Two Columns -->
+          <div class="resume-body" id="resumeBody">
+            <div class="resume-col" id="resumeLeftCol">
+
+              <!-- Education -->
+              <div class="resume-section" id="resumeEducationSection">
+                <h3 class="res-section-title theme-text">EDUCATION</h3>
+                <div id="previewEducation"></div>
+              </div>
+
+              <!-- Work Experience -->
+              <div class="resume-section" id="resumeWorkSection">
+                <h3 class="res-section-title theme-text">WORK EXPERIENCE</h3>
+                <div id="previewWork"></div>
+              </div>
+
+            </div>
+            <div class="resume-col" id="resumeRightCol">
+
+              <!-- Skills -->
+              <div class="resume-section" id="resumeSkillsSection">
+                <h3 class="res-section-title theme-text">SKILLS</h3>
+                <div id="previewSkills" class="skills-tags"></div>
+              </div>
+
+              <!-- Projects -->
+              <div class="resume-section" id="resumeProjectsSection">
+                <h3 class="res-section-title theme-text">PROJECTS</h3>
+                <div id="previewProjects"></div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Print styles will be applied via CSS -->
+  <script src="js/builder.js"></script>
+</body>
+</html>

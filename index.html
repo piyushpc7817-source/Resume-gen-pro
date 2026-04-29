@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumegen – Build & Download Your Resume Free</title>
+  <meta name="description" content="Resumegen is a free online resume builder. Choose a template, fill in your details and download a professional PDF resume in minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">✦</span> Resumegen
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active" id="navHome">Home</a></li>
+        <li><a href="#templates" class="nav-link" id="navTemplates">Templates</a></li>
+        <li><a href="ats.html" class="nav-link" id="navATS"><i class="fas fa-robot" style="font-size:11px"></i> ATS Checker</a></li>
+        <li><a href="#about" class="nav-link" id="navAbout">About</a></li>
+        <li><button id="themeToggleBtn" class="nav-link theme-toggle" aria-label="Toggle dark mode" style="font-size:16px"><i id="themeIcon" class="fas fa-moon"></i></button></li>
+        <li><a href="#contact" class="nav-link nav-contact-btn" id="navContact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">✨ Free Resume Builder</div>
+        <h1 class="hero-title">
+          If You Want To Get<br />
+          <span class="gradient-text">Gaining, Get A Resume</span>
+        </h1>
+        <p class="hero-desc">
+          Resumegen is a tool that often constitutes an automated process in which
+          you follow a template and input your information. Ability to build, print,
+          and download your resume for free in minutes.
+        </p>
+        <div class="hero-actions">
+          <a href="builder.html" class="btn btn-primary" id="heroBuildBtn">
+            <i class="fas fa-file-alt"></i> Build Resume
+          </a>
+          <a href="ats.html" class="btn btn-outline" id="heroAtsBtn" style="border-color:#805ad5;color:#805ad5">
+            <i class="fas fa-robot"></i> Check ATS Score
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Resumes Built</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free Forever</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">5 min</span><span class="stat-label">Avg Build Time</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card floating">
+          <div class="mini-resume">
+            <div class="mini-header">
+              <div class="mini-avatar"></div>
+              <div class="mini-info">
+                <div class="mini-name"></div>
+                <div class="mini-role"></div>
+              </div>
+            </div>
+            <div class="mini-contact-bar">
+              <span><i class="fas fa-envelope"></i> email@domain.com</span>
+              <span><i class="fas fa-phone"></i> +91 98765 43210</span>
+              <span><i class="fas fa-map-marker-alt"></i> City, State</span>
+            </div>
+            <div class="mini-body">
+              <div class="mini-col">
+                <div class="mini-section-title">EDUCATION</div>
+                <div class="mini-line thick"></div>
+                <div class="mini-line"></div>
+                <div class="mini-section-title mt">WORK EXPERIENCE</div>
+                <div class="mini-line thick"></div>
+                <div class="mini-line"></div>
+                <div class="mini-line short"></div>
+              </div>
+              <div class="mini-col">
+                <div class="mini-section-title">SKILLS</div>
+                <div class="mini-tags">
+                  <span class="mini-tag">JavaScript</span>
+                  <span class="mini-tag">React</span>
+                  <span class="mini-tag">Node</span>
+                  <span class="mini-tag">CSS</span>
+                  <span class="mini-tag">HTML</span>
+                </div>
+                <div class="mini-section-title mt">PROJECTS</div>
+                <div class="mini-line thick"></div>
+                <div class="mini-line short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-blob"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features-section" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Why Choose Resumegen?</h2>
+        <p class="section-subtitle">Everything you need to create a professional resume</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" id="featureCard1">
+          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Lightning Fast</h3>
+          <p>Build a professional resume in under 5 minutes with our intuitive editor.</p>
+        </div>
+        <div class="feature-card" id="featureCard2">
+          <div class="feature-icon"><i class="fas fa-palette"></i></div>
+          <h3>Custom Themes</h3>
+          <p>Choose from 7 beautiful color themes to make your resume stand out.</p>
+        </div>
+        <div class="feature-card" id="featureCard3">
+          <div class="feature-icon"><i class="fas fa-download"></i></div>
+          <h3>PDF Download</h3>
+          <p>Download your resume as a high-quality PDF ready for job applications.</p>
+        </div>
+        <div class="feature-card" id="featureCard4">
+          <div class="feature-icon"><i class="fas fa-eye"></i></div>
+          <h3>Live Preview</h3>
+          <p>See real-time updates as you type — no guessing what the result looks like.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BUILDER DASHBOARD PREVIEW ===== -->
+  <section class="dashboard-preview" id="builderDashboard">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Builder Dashboard</h2>
+        <p class="section-subtitle">A powerful yet simple interface to craft your perfect resume</p>
+      </div>
+      <div class="dashboard-preview-card">
+        <div class="dp-colors">
+          <span class="color-dot" style="background:#805ad5"></span>
+          <span class="color-dot" style="background:#38a169"></span>
+          <span class="color-dot" style="background:#00b5d8"></span>
+          <span class="color-dot" style="background:#718096"></span>
+          <span class="color-dot" style="background:#e53e3e"></span>
+          <span class="color-dot" style="background:#dd6b20"></span>
+          <span class="color-dot" style="background:#d53f8c"></span>
+        </div>
+        <a href="builder.html" class="btn btn-primary btn-sm" id="dashboardBuildBtn">
+          <i class="fas fa-arrow-right"></i> Open Builder
+        </a>
+      </div>
+      <div class="dp-panels">
+        <div class="dp-panel left-panel">
+          <div class="tabs-preview">
+            <span class="tab-item active-tab">About</span>
+            <span class="tab-item">Education</span>
+            <span class="tab-item">Skills</span>
+            <span class="tab-item">Work</span>
+            <span class="tab-item">Projects</span>
+          </div>
+          <div class="form-preview">
+            <div class="fp-upload"><i class="fas fa-cloud-upload-alt"></i> Upload Image</div>
+            <div class="fp-grid">
+              <div class="fp-field"><label>Full Name</label><div class="fp-input">Full Name</div></div>
+              <div class="fp-field"><label>Role</label><div class="fp-input">Role</div></div>
+              <div class="fp-field"><label>Email</label><div class="fp-input">Email</div></div>
+              <div class="fp-field"><label>Phone</label><div class="fp-input">Phone</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dp-panel right-panel">
+          <div class="resume-preview-mini">
+            <div class="rp-name">Jhon Doe</div>
+            <div class="rp-role">Full Stack Web Developer</div>
+            <div class="rp-contact-bar">
+              <span><i class="fas fa-envelope"></i> jhondoe@gmail.com</span>
+              <span><i class="fas fa-phone"></i> +918559584846</span>
+              <span><i class="fas fa-map-marker-alt"></i> Pune, MH</span>
+              <span><i class="fab fa-linkedin"></i> LinkedIn</span>
+            </div>
+            <div class="rp-body">
+              <div class="rp-col">
+                <div class="rp-sec-title">EDUCATION</div>
+                <p class="rp-bold">B.Tech Computer Engineering</p>
+                <p class="rp-sub">College of Engineering Pune</p>
+                <p class="rp-light">2014 – 2018 &nbsp;&nbsp; 8.7 CGPA</p>
+                <div class="rp-sec-title">WORK EXPERIENCE</div>
+                <p class="rp-bold">Full Stack Developer</p>
+                <p class="rp-sub">XYZ Infotech Services · Full-time</p>
+                <p class="rp-light">2018-03 – 2021-12</p>
+                <p class="rp-desc">Fixed bugs from existing websites and implemented enhancements.</p>
+              </div>
+              <div class="rp-col">
+                <div class="rp-sec-title">SKILLS</div>
+                <div class="rp-tags">
+                  <span>JavaScript</span><span>ReactJS</span><span>NodeJS</span>
+                  <span>MongoDB</span><span>PHP</span><span>Java</span>
+                  <span>HTML</span><span>CSS</span>
+                </div>
+                <div class="rp-sec-title">PROJECTS</div>
+                <p class="rp-bold">Project Name <i class="fas fa-external-link-alt" style="font-size:10px"></i></p>
+                <p class="rp-desc">Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEMPLATES ===== -->
+  <section class="templates-section" id="templates">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Choose Your Template</h2>
+        <p class="section-subtitle">3 distinct layouts with different input sections — pick the one that fits your career</p>
+      </div>
+      <div class="templates-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+
+        <!-- Template 1: Classic Pro (Two-Column) -->
+        <div class="template-card" id="templateCard1">
+          <div class="template-badge">Template 1</div>
+          <div class="template-thumb purple-theme tt-classic">
+            <div class="tt-cls-header">
+              <div class="tt-cls-avatar"></div>
+              <div class="tt-cls-name-block">
+                <div class="tt-line w70 dark"></div>
+                <div class="tt-line w50 light"></div>
+              </div>
+            </div>
+            <div class="tt-cls-bar"></div>
+            <div class="tt-cls-body">
+              <div class="tt-cls-col">
+                <div class="tt-sec-label">EDUCATION</div>
+                <div class="tt-line w80"></div>
+                <div class="tt-line w60"></div>
+                <div class="tt-sec-label" style="margin-top:8px">WORK EXPERIENCE</div>
+                <div class="tt-line w90"></div>
+                <div class="tt-line w70"></div>
+                <div class="tt-line w55"></div>
+              </div>
+              <div class="tt-cls-col">
+                <div class="tt-sec-label">SKILLS</div>
+                <div class="tt-tags-row">
+                  <span class="tt-tag">JS</span><span class="tt-tag">React</span>
+                  <span class="tt-tag">CSS</span><span class="tt-tag">Node</span>
+                </div>
+                <div class="tt-sec-label" style="margin-top:8px">PROJECTS</div>
+                <div class="tt-line w75"></div>
+                <div class="tt-line w55"></div>
+              </div>
+            </div>
+          </div>
+          <div class="template-features">
+            <span><i class="fas fa-check"></i> Two-column layout</span>
+            <span><i class="fas fa-check"></i> Photo upload</span>
+            <span><i class="fas fa-check"></i> Skills as tags</span>
+            <span><i class="fas fa-check"></i> Projects section</span>
+          </div>
+          <div class="template-info">
+            <div>
+              <span class="template-name">Classic Pro</span>
+              <p class="template-desc">Clean two-column layout. Great for tech & general roles.</p>
+            </div>
+            <a href="builder.html" class="btn btn-primary btn-sm" id="t1UseBtn">Use Template</a>
+          </div>
+        </div>
+
+        <!-- Template 2: Executive Pro (Single-Column) -->
+        <div class="template-card" id="templateCard2">
+          <div class="template-badge">Template 2</div>
+          <div class="template-thumb tt-exec" style="background:#f7f7f7;border:1px solid #e2e8f0">
+            <div style="text-align:center;padding:12px 0 6px">
+              <div class="tt-line w50 dark" style="margin:0 auto 4px"></div>
+              <div class="tt-exec-contact">
+                <span><i class="fas fa-map-marker-alt" style="color:#4a5568;font-size:7px"></i></span>
+                <span><i class="fas fa-envelope" style="color:#4a5568;font-size:7px"></i></span>
+                <span><i class="fas fa-phone" style="color:#4a5568;font-size:7px"></i></span>
+              </div>
+            </div>
+            <hr style="border:none;border-top:1px solid #ccc;margin:6px 12px"/>
+            <div style="padding:0 14px">
+              <div class="tt-sec-label dark-label" style="color:#333">PROFESSIONAL SUMMARY</div>
+              <div class="tt-line w100"></div>
+              <div class="tt-line w85"></div>
+              <div class="tt-sec-label dark-label" style="color:#333;margin-top:8px">PROFESSIONAL EXPERIENCE</div>
+              <div class="tt-line w60 dark"></div>
+              <div class="tt-line w90"></div>
+              <div class="tt-line w75"></div>
+              <div class="tt-sec-label dark-label" style="color:#333;margin-top:8px">EDUCATION</div>
+              <div class="tt-line w70 dark"></div>
+              <div class="tt-line w55"></div>
+              <div class="tt-sec-label dark-label" style="color:#333;margin-top:8px">EXPERT-LEVEL SKILLS</div>
+              <div class="tt-line w90"></div>
+              <div class="tt-line w80"></div>
+            </div>
+          </div>
+          <div class="template-features">
+            <span><i class="fas fa-check"></i> Single-column</span>
+            <span><i class="fas fa-check"></i> Professional Summary</span>
+            <span><i class="fas fa-check"></i> Consultancy section</span>
+            <span><i class="fas fa-check"></i> Grouped skills</span>
+          </div>
+          <div class="template-info">
+            <div>
+              <span class="template-name">Executive Pro</span>
+              <p class="template-desc">Traditional executive format. Ideal for senior & leadership roles.</p>
+            </div>
+            <a href="template2.html" class="btn btn-primary btn-sm" id="t2UseBtn">Use Template</a>
+          </div>
+        </div>
+
+        <!-- Template 3: Modern Sidebar -->
+        <div class="template-card" id="templateCard3">
+          <div class="template-badge">Template 3</div>
+          <div class="template-thumb tt-sidebar" style="display:grid;grid-template-columns:70px 1fr;padding:0;overflow:hidden;height:200px">
+            <div style="background:#805ad5;padding:10px 8px;display:flex;flex-direction:column;gap:8px">
+              <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.3);margin:0 auto 4px"></div>
+              <div class="tt-line" style="background:rgba(255,255,255,0.6);width:90%"></div>
+              <div class="tt-line" style="background:rgba(255,255,255,0.35);width:70%"></div>
+              <div style="height:1px;background:rgba(255,255,255,0.2);margin:4px 0"></div>
+              <div class="tt-line" style="background:rgba(255,255,255,0.45);width:80%"></div>
+              <div class="tt-skill-bar-mini"><div style="width:90%;height:100%;background:rgba(255,255,255,0.7);border-radius:2px"></div></div>
+              <div class="tt-skill-bar-mini"><div style="width:70%;height:100%;background:rgba(255,255,255,0.7);border-radius:2px"></div></div>
+              <div class="tt-skill-bar-mini"><div style="width:55%;height:100%;background:rgba(255,255,255,0.7);border-radius:2px"></div></div>
+            </div>
+            <div style="padding:10px">
+              <div class="tt-sec-label" style="color:#805ad5">PROFILE</div>
+              <div class="tt-line w90"></div>
+              <div class="tt-line w75"></div>
+              <div class="tt-sec-label" style="color:#805ad5;margin-top:8px">EXPERIENCE</div>
+              <div class="tt-line w60 dark"></div>
+              <div class="tt-line w80"></div>
+              <div class="tt-sec-label" style="color:#805ad5;margin-top:8px">EDUCATION</div>
+              <div class="tt-line w70 dark"></div>
+              <div class="tt-line w50"></div>
+            </div>
+          </div>
+          <div class="template-features">
+            <span><i class="fas fa-check"></i> Dark sidebar</span>
+            <span><i class="fas fa-check"></i> Skill level bars</span>
+            <span><i class="fas fa-check"></i> Languages section</span>
+            <span><i class="fas fa-check"></i> Interests tags</span>
+          </div>
+          <div class="template-info">
+            <div>
+              <span class="template-name">Modern Sidebar</span>
+              <p class="template-desc">Eye-catching sidebar design. Perfect for creative & tech roles.</p>
+            </div>
+            <a href="template3.html" class="btn btn-primary btn-sm" id="t3UseBtn">Use Template</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about-section" id="about">
+    <div class="section-container about-grid">
+      <div class="about-text">
+        <div class="section-badge">About Resumegen</div>
+        <h2 class="section-title left-align">Build Your Career Story</h2>
+        <p>Resumegen makes it easy for job seekers to create a professional, polished resume without any design skills. Simply fill in your details and watch your resume come to life in real-time.</p>
+        <ul class="about-list">
+          <li><i class="fas fa-check-circle"></i> No sign-up required</li>
+          <li><i class="fas fa-check-circle"></i> Completely free to use</li>
+          <li><i class="fas fa-check-circle"></i> ATS-friendly resume format</li>
+          <li><i class="fas fa-check-circle"></i> Instant PDF download</li>
+        </ul>
+        <a href="builder.html" class="btn btn-primary" id="aboutBuildBtn">Start Building</a>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="ac-step">
+            <div class="ac-num">01</div>
+            <div class="ac-text"><strong>Fill in your details</strong><p>Enter your personal info, education, skills, and experience.</p></div>
+          </div>
+          <div class="ac-step">
+            <div class="ac-num">02</div>
+            <div class="ac-text"><strong>Choose a theme</strong><p>Pick from 7 color themes that best represent your style.</p></div>
+          </div>
+          <div class="ac-step">
+            <div class="ac-num">03</div>
+            <div class="ac-text"><strong>Download & Apply</strong><p>Download your resume as PDF and start applying!</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact-section" id="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Have a question or feedback? We'd love to hear from you.</p>
+      </div>
+      <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+        <div class="cf-grid">
+          <div class="cf-field">
+            <label for="cfName">Name</label>
+            <input type="text" id="cfName" placeholder="Your Name" required />
+          </div>
+          <div class="cf-field">
+            <label for="cfEmail">Email</label>
+            <input type="email" id="cfEmail" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="cf-field">
+          <label for="cfMessage">Message</label>
+          <textarea id="cfMessage" rows="5" placeholder="Your message..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="cfSubmitBtn">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+        <div id="cfSuccess" class="cf-success hidden">
+          <i class="fas fa-check-circle"></i> Message sent! We'll get back to you soon.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span> Resumegen</a>
+        <p>Build your professional resume for free in minutes.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="#templates">Templates</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Builder</h4>
+        <a href="builder.html">Build Resume</a>
+        <a href="#templates">View Templates</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Resumegen. Made with <i class="fas fa-heart" style="color:#805ad5"></i> for job seekers.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

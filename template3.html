@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumegen – Modern Sidebar Template</title>
+  <meta name="description" content="Build a modern sidebar-style resume with Resumegen." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/builder.css" />
+  <link rel="stylesheet" href="css/template3.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body class="builder-page">
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><span class="logo-icon">✦</span> Resumegen</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="index.html#templates" class="nav-link">Templates</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><button id="themeToggleBtn" class="nav-link theme-toggle" aria-label="Toggle dark mode" style="font-size:16px"><i id="themeIcon" class="fas fa-moon"></i></button></li>
+        <li><a href="index.html#contact" class="nav-link nav-contact-btn">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="builder-section">
+    <div class="builder-header">
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px">
+        <span style="background:rgba(128,90,213,0.1);color:var(--primary);padding:4px 14px;border-radius:50px;font-size:12px;font-weight:600;">Template 3</span>
+      </div>
+      <h1 class="builder-title">Modern Sidebar Builder</h1>
+      <p class="builder-subtitle">Dark sidebar with profile photo &amp; skill bars — great for creative &amp; tech roles</p>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="builder-toolbar" id="builderToolbar">
+      <div class="color-picker" id="colorPicker">
+        <button class="color-btn active" data-color="purple" style="background:#805ad5"></button>
+        <button class="color-btn"        data-color="green"  style="background:#38a169"></button>
+        <button class="color-btn"        data-color="cyan"   style="background:#00b5d8"></button>
+        <button class="color-btn"        data-color="gray"   style="background:#4a5568"></button>
+        <button class="color-btn"        data-color="red"    style="background:#e53e3e"></button>
+        <button class="color-btn"        data-color="orange" style="background:#dd6b20"></button>
+        <button class="color-btn"        data-color="pink"   style="background:#d53f8c"></button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="index.html#templates" class="btn btn-outline btn-sm"><i class="fas fa-th-large"></i> All Templates</a>
+        <button class="btn btn-primary" id="downloadBtn" onclick="downloadResume()">
+          <i class="fas fa-download"></i> Download
+        </button>
+      </div>
+    </div>
+
+    <div class="builder-layout" id="builderLayout">
+      <!-- LEFT: Form -->
+      <div class="form-panel" id="formPanel">
+        <div class="tabs" id="tabsNav">
+          <button class="tab-btn active" data-tab="about">About</button>
+          <button class="tab-btn" data-tab="profile">Profile</button>
+          <button class="tab-btn" data-tab="experience">Experience</button>
+          <button class="tab-btn" data-tab="education">Education</button>
+          <button class="tab-btn" data-tab="skills">Skills</button>
+          <button class="tab-btn" data-tab="extra">Languages</button>
+        </div>
+
+        <!-- About -->
+        <div class="tab-content active" id="tab-about">
+          <div class="upload-section">
+            <label for="t3PhotoInput" class="upload-btn" id="t3UploadLabel">
+              <i class="fas fa-cloud-upload-alt"></i> Upload Photo
+            </label>
+            <input type="file" id="t3PhotoInput" accept="image/*" hidden />
+            <img id="t3PhotoPreview" class="photo-preview hidden" src="" alt="Profile" />
+            <button class="btn-ghost remove-photo hidden" id="t3RemoveBtn" onclick="removeT3Photo()">
+              <i class="fas fa-times"></i> Remove
+            </button>
+          </div>
+          <div class="form-grid">
+            <div class="form-group" style="grid-column:1/-1">
+              <label>Full Name</label>
+              <input type="text" id="t3Name" placeholder="Your Full Name" />
+            </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label>Job Title / Role</label>
+              <input type="text" id="t3Role" placeholder="e.g. Senior UX Designer" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="t3Email" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="t3Phone" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" id="t3Location" placeholder="City, Country" />
+            </div>
+            <div class="form-group">
+              <label>LinkedIn</label>
+              <input type="text" id="t3Linkedin" placeholder="in/yourhandle" />
+            </div>
+            <div class="form-group">
+              <label>GitHub</label>
+              <input type="text" id="t3Github" placeholder="github.com/you" />
+            </div>
+            <div class="form-group">
+              <label>Website</label>
+              <input type="text" id="t3Website" placeholder="yourportfolio.com" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="tab-content" id="tab-profile">
+          <div class="form-group">
+            <label>Profile / About Me</label>
+            <textarea id="t3Profile" rows="8" placeholder="A short paragraph about yourself — your passion, expertise and what makes you unique..."></textarea>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="tab-content" id="tab-experience">
+          <div id="t3ExperienceList"></div>
+          <button class="btn btn-outline btn-add" onclick="addT3Experience()">
+            <i class="fas fa-plus"></i> Add Experience
+          </button>
+        </div>
+
+        <!-- Education -->
+        <div class="tab-content" id="tab-education">
+          <div id="t3EducationList"></div>
+          <button class="btn btn-outline btn-add" onclick="addT3Education()">
+            <i class="fas fa-plus"></i> Add Education
+          </button>
+        </div>
+
+        <!-- Skills -->
+        <div class="tab-content" id="tab-skills">
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;line-height:1.6">
+            Skills appear as bars on the sidebar. Select a proficiency level for each skill.
+          </p>
+          <div id="t3SkillList"></div>
+          <button class="btn btn-outline btn-add" onclick="addT3Skill()">
+            <i class="fas fa-plus"></i> Add Skill
+          </button>
+        </div>
+
+        <!-- Languages & Interests -->
+        <div class="tab-content" id="tab-extra">
+          <div style="margin-bottom:24px">
+            <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text)">Languages</h3>
+            <div id="t3LangList"></div>
+            <button class="btn btn-outline btn-add" onclick="addT3Language()">
+              <i class="fas fa-plus"></i> Add Language
+            </button>
+          </div>
+          <div>
+            <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text)">Interests</h3>
+            <div class="form-group">
+              <label>Interests (comma separated)</label>
+              <input type="text" id="t3Interests" placeholder="e.g. Photography, Hiking, Open Source" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Preview -->
+      <div class="preview-panel" id="previewPanel">
+        <div id="resumePreview" class="resume-t3 theme-purple">
+
+          <!-- SIDEBAR -->
+          <div class="t3-sidebar" id="t3Sidebar">
+
+            <!-- Photo + Name -->
+            <div class="t3-photo-wrap">
+              <div class="t3-photo-placeholder" id="t3SidebarPlaceholder">
+                <i class="fas fa-user"></i>
+              </div>
+              <img id="t3SidebarPhoto" class="t3-photo hidden" src="" alt="Profile" />
+              <div class="t3-sidebar-name" id="t3SidebarName">Your Name</div>
+              <div class="t3-sidebar-role" id="t3SidebarRole">Your Role</div>
+            </div>
+
+            <!-- Contact -->
+            <div class="t3-sb-section" id="t3SbContact">
+              <div class="t3-sb-title">Contact</div>
+              <div class="t3-contact-list">
+                <div class="t3-contact-item t3-ci-email hidden" id="t3CiEmail"><i class="fas fa-envelope"></i><span></span></div>
+                <div class="t3-contact-item t3-ci-phone hidden" id="t3CiPhone"><i class="fas fa-phone"></i><span></span></div>
+                <div class="t3-contact-item t3-ci-location hidden" id="t3CiLocation"><i class="fas fa-map-marker-alt"></i><span></span></div>
+                <div class="t3-contact-item t3-ci-linkedin hidden" id="t3CiLinkedin"><i class="fab fa-linkedin"></i><span></span></div>
+                <div class="t3-contact-item t3-ci-github hidden" id="t3CiGithub"><i class="fab fa-github"></i><span></span></div>
+                <div class="t3-contact-item t3-ci-website hidden" id="t3CiWebsite"><i class="fas fa-globe"></i><span></span></div>
+              </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="t3-sb-section">
+              <div class="t3-sb-title">Skills</div>
+              <div id="t3SbSkills"><p class="t3-empty">No skills added</p></div>
+            </div>
+
+            <!-- Languages -->
+            <div class="t3-sb-section" id="t3SbLangSection">
+              <div class="t3-sb-title">Languages</div>
+              <div id="t3SbLangs"><p class="t3-empty">No languages added</p></div>
+            </div>
+
+            <!-- Interests -->
+            <div class="t3-sb-section" id="t3SbInterestsSection">
+              <div class="t3-sb-title">Interests</div>
+              <div id="t3SbInterests" class="t3-interests"><p class="t3-empty">No interests added</p></div>
+            </div>
+          </div>
+
+          <!-- MAIN -->
+          <div class="t3-main" id="t3Main">
+
+            <!-- Profile -->
+            <div class="t3-main-section" id="t3MainProfile">
+              <div class="t3-main-title">Profile</div>
+              <div class="t3-profile-text" id="t3PreviewProfile">
+                <span class="t3-empty">Add your profile summary...</span>
+              </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="t3-main-section" id="t3MainExperience">
+              <div class="t3-main-title">Experience</div>
+              <div id="t3PreviewExperience">
+                <p class="t3-empty">No experience added yet</p>
+              </div>
+            </div>
+
+            <!-- Education -->
+            <div class="t3-main-section" id="t3MainEducation">
+              <div class="t3-main-title">Education</div>
+              <div id="t3PreviewEducation">
+                <p class="t3-empty">No education added yet</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/template3.js"></script>
+</body>
+</html>
