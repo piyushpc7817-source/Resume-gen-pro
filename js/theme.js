@@ -61,4 +61,28 @@ document.addEventListener('DOMContentLoaded', () => {
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', toggleTheme);
   }
+
+  // ── Tab Memory ────────────────────────────
+  const pathForTab = window.location.pathname.split('/').pop() || 'index.html';
+  if (pathForTab.endsWith('.html') && pathForTab !== 'index.html') {
+    const tabKey = 'resumegen_last_tab_' + pathForTab;
+    
+    // Save tab on click
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.tab) {
+          localStorage.setItem(tabKey, btn.dataset.tab);
+        }
+      });
+    });
+
+    // Restore last opened tab
+    const savedTab = localStorage.getItem(tabKey);
+    if (savedTab) {
+      const tabToClick = document.querySelector(`.tab-btn[data-tab="${savedTab}"]`);
+      if (tabToClick) {
+        setTimeout(() => tabToClick.click(), 50);
+      }
+    }
+  }
 });
