@@ -400,6 +400,7 @@ function renderAll() {
   renderSkillsPreview();
   renderWorkPreview();
   renderProjectsPreview();
+  saveState();
 }
 
 /* --- Header --- */
@@ -541,6 +542,29 @@ function downloadResume() {
 }
 
 // ─────────────────────────────────────────
+// 11.5 RESET RESUME
+// ─────────────────────────────────────────
+function resetResume() {
+  if (confirm("Are you sure you want to clear all data and start fresh?")) {
+    localStorage.setItem('resume_builder_state', JSON.stringify({
+      state: {
+        theme: 'purple',
+        photo: '',
+        about: { name: '', role: '', email: '', phone: '', address: '', linkedin: '' },
+        education: [],
+        skills: [],
+        work: [],
+        projects: []
+      },
+      eduIdCounter: 0,
+      workIdCounter: 0,
+      projIdCounter: 0
+    }));
+    location.reload();
+  }
+}
+
+// ─────────────────────────────────────────
 // 12. UTILITIES
 // ─────────────────────────────────────────
 
@@ -642,8 +666,63 @@ function seedDemo() {
 }
 
 // ─────────────────────────────────────────
+// 14.5 LOCAL STORAGE
+// ─────────────────────────────────────────
+function saveState() {
+  localStorage.setItem('resume_builder_state', JSON.stringify({
+    state, eduIdCounter, workIdCounter, projIdCounter
+  }));
+}
+
+function loadState() {
+  const saved = localStorage.getItem('resume_builder_state');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      Object.assign(state, parsed.state);
+      eduIdCounter = parsed.eduIdCounter || 0;
+      workIdCounter = parsed.workIdCounter || 0;
+      projIdCounter = parsed.projIdCounter || 0;
+
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.querySelector(`.color-btn[data-color="${state.theme}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+      const resume = document.getElementById('resumePreview');
+      if (resume) resume.className = `resume theme-${state.theme}`;
+
+      Object.entries(state.about).forEach(([k, v]) => {
+        const el = document.getElementById(k === 'name' ? 'fullName' : k);
+        if (el) el.value = v;
+      });
+
+      if (state.photo) {
+        const photoPreview = document.getElementById('photoPreview');
+        const removeBtn    = document.getElementById('removePhotoBtn');
+        const uploadLabel  = document.getElementById('uploadLabel');
+        photoPreview.src = state.photo;
+        photoPreview.classList.remove('hidden');
+        if(removeBtn) removeBtn.classList.remove('hidden');
+        if(uploadLabel) uploadLabel.style.display = 'none';
+      }
+
+      renderEducationForms();
+      renderSkillsForm();
+      renderWorkForms();
+      renderProjectForms();
+      // Need to run render without calling saveState recursively 
+      // but saveState isn't an issue since it just overwrites.
+      renderAll();
+      return true;
+    } catch(e) { console.error('Failed to load state', e); }
+  }
+  return false;
+}
+
+// ─────────────────────────────────────────
 // 15. INIT
 // ─────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  seedDemo();
+  if (!loadState()) {
+    seedDemo();
+  }
 });

@@ -53,9 +53,14 @@
         <button class="color-btn" id="colorOrange" data-color="orange" style="background:#dd6b20" aria-label="Orange theme"></button>
         <button class="color-btn" id="colorPink" data-color="pink" style="background:#d53f8c" aria-label="Pink theme"></button>
       </div>
-      <button class="btn btn-primary" id="downloadBtn" onclick="downloadResume()">
-        <i class="fas fa-download"></i> Download
-      </button>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn btn-outline btn-sm" id="resetBtn" onclick="resetResume()">
+          <i class="fas fa-redo"></i> Reset
+        </button>
+        <button class="btn btn-primary" id="downloadBtn" onclick="downloadResume()">
+          <i class="fas fa-download"></i> Download
+        </button>
+      </div>
     </div>
 
     <!-- Main Builder Layout -->

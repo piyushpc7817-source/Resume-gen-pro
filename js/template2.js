@@ -299,6 +299,7 @@ function renderAll() {
           <span class="t2-skill-category">${esc(sg.category)}: </span>${esc(sg.skills)}
         </div>`).join('')
     : '<p class="t2-empty">No skills added yet</p>';
+  saveState();
 }
 
 function renderExpHtml(e) {
@@ -341,6 +342,28 @@ function downloadResume() {
   const btn = document.getElementById('downloadBtn');
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparing…'; btn.disabled = true;
   setTimeout(() => { window.print(); btn.innerHTML = '<i class="fas fa-download"></i> Download'; btn.disabled = false; }, 300);
+}
+
+// ── Reset ─────────────────────────────────
+function resetResume() {
+  if (confirm("Are you sure you want to clear all data and start fresh?")) {
+    localStorage.setItem('resume_t2_state', JSON.stringify({
+      state: {
+        theme: 'gray',
+        about: { name:'', location:'', email:'', phone:'', linkedin:'' },
+        summary: '',
+        experience: [],
+        consultancy: [],
+        education: [],
+        skillGroups: []
+      },
+      expId: 0,
+      conId: 0,
+      eduId: 0,
+      sgId: 0
+    }));
+    location.reload();
+  }
 }
 
 // ── Navbar ────────────────────────────────
@@ -403,4 +426,50 @@ function seedDemo() {
   renderAll();
 }
 
-document.addEventListener('DOMContentLoaded', seedDemo);
+// ── Local Storage ─────────────────────────
+function saveState() {
+  localStorage.setItem('resume_t2_state', JSON.stringify({
+    state, expId, conId, eduId, sgId
+  }));
+}
+
+function loadState() {
+  const saved = localStorage.getItem('resume_t2_state');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      Object.assign(state, parsed.state);
+      expId = parsed.expId || 0;
+      conId = parsed.conId || 0;
+      eduId = parsed.eduId || 0;
+      sgId = parsed.sgId || 0;
+
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.querySelector(`.color-btn[data-color="${state.theme}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+      const resume = document.getElementById('resumePreview');
+      if (resume) resume.className = `resume-t2 theme-${state.theme}`;
+
+      document.getElementById('t2Name').value = state.about.name || '';
+      document.getElementById('t2Location').value = state.about.location || '';
+      document.getElementById('t2Email').value = state.about.email || '';
+      document.getElementById('t2Phone').value = state.about.phone || '';
+      document.getElementById('t2Linkedin').value = state.about.linkedin || '';
+      document.getElementById('t2Summary').value = state.summary || '';
+
+      renderExperienceForms();
+      renderConsultancyForms();
+      renderEducationForms();
+      renderSkillGroupForms();
+      renderAll();
+      return true;
+    } catch(e) { console.error('Failed to load state', e); }
+  }
+  return false;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!loadState()) {
+    seedDemo();
+  }
+});

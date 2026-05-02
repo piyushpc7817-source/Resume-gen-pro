@@ -238,6 +238,7 @@ function renderT3LangForms() {
 function renderAll() {
   renderSidebar();
   renderMainContent();
+  saveState();
 }
 
 function renderSidebar() {
@@ -347,6 +348,30 @@ function downloadResume() {
   setTimeout(() => { window.print(); btn.innerHTML = '<i class="fas fa-download"></i> Download'; btn.disabled = false; }, 300);
 }
 
+// ── Reset ─────────────────────────────────
+function resetResume() {
+  if (confirm("Are you sure you want to clear all data and start fresh?")) {
+    localStorage.setItem('resume_t3_state', JSON.stringify({
+      state: {
+        theme: 'purple',
+        photo: '',
+        about: { name:'', role:'', email:'', phone:'', location:'', linkedin:'', github:'', website:'' },
+        profile: '',
+        experience: [],
+        education: [],
+        skills: [],
+        languages: [],
+        interests: ''
+      },
+      expId: 0,
+      eduId: 0,
+      skId: 0,
+      langId: 0
+    }));
+    location.reload();
+  }
+}
+
 // ── Navbar ────────────────────────────────
 const navbar = document.getElementById('navbar');
 const hamburger = document.getElementById('hamburger');
@@ -406,4 +431,59 @@ function seedDemo() {
   renderAll();
 }
 
-document.addEventListener('DOMContentLoaded', seedDemo);
+// ── Local Storage ─────────────────────────
+function saveState() {
+  localStorage.setItem('resume_t3_state', JSON.stringify({
+    state, expId, eduId, skId, langId
+  }));
+}
+
+function loadState() {
+  const saved = localStorage.getItem('resume_t3_state');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      Object.assign(state, parsed.state);
+      expId = parsed.expId || 0;
+      eduId = parsed.eduId || 0;
+      skId = parsed.skId || 0;
+      langId = parsed.langId || 0;
+
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.querySelector(`.color-btn[data-color="${state.theme}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+      const resume = document.getElementById('resumePreview');
+      if (resume) resume.className = `resume-t3 theme-${state.theme}`;
+
+      ['t3Name','t3Role','t3Email','t3Phone','t3Location','t3Linkedin','t3Github','t3Website'].forEach((id,i) => {
+        const keys = ['name','role','email','phone','location','linkedin','github','website'];
+        const el = document.getElementById(id); if(el) el.value = state.about[keys[i]] || '';
+      });
+      document.getElementById('t3Profile').value = state.profile || '';
+      document.getElementById('t3Interests').value = state.interests || '';
+
+      if (state.photo) {
+        const ph = document.getElementById('t3PhotoPreview');
+        const rm = document.getElementById('t3RemoveBtn');
+        const ul = document.getElementById('t3UploadLabel');
+        if (ph) { ph.src = state.photo; ph.classList.remove('hidden'); }
+        if (rm) rm.classList.remove('hidden');
+        if (ul) ul.style.display = 'none';
+      }
+
+      renderT3ExpForms();
+      renderT3EduForms();
+      renderT3SkillForms();
+      renderT3LangForms();
+      renderAll();
+      return true;
+    } catch(e) { console.error('Failed to load state', e); }
+  }
+  return false;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!loadState()) {
+    seedDemo();
+  }
+});
