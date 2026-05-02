@@ -1,4 +1,25 @@
-// ── Theme Switcher ────────────────────────
+// ── Session Memory & Theme Switcher ─────────────
+
+(function() {
+  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  const lastVisited = localStorage.getItem('resumegen-last-page');
+  
+  if (!sessionStorage.getItem('resumegen-session-active')) {
+    sessionStorage.setItem('resumegen-session-active', 'true');
+    
+    if (lastVisited && lastVisited !== currentPath) {
+      const validPages = ['index.html', 'builder.html', 'template2.html', 'template3.html', 'ats.html'];
+      if (validPages.includes(lastVisited)) {
+        window.location.href = lastVisited;
+      }
+    }
+  }
+
+  // Save current page
+  if (currentPath.endsWith('.html') || currentPath === 'index.html') {
+    localStorage.setItem('resumegen-last-page', currentPath);
+  }
+})();
 
 function initTheme() {
   const savedTheme = localStorage.getItem('resumegen-theme');
