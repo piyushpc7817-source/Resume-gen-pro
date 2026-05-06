@@ -57,6 +57,9 @@
         <button class="btn btn-outline btn-sm" id="resetBtn" onclick="resetResume()">
           <i class="fas fa-redo"></i> Reset
         </button>
+        <button class="btn btn-primary" onclick="togglePreview()">
+          <i class="fas fa-eye"></i> Preview
+        </button>
         <button class="btn btn-primary" id="downloadBtn" onclick="downloadResume()">
           <i class="fas fa-download"></i> Download
         </button>
@@ -228,5 +231,42 @@
 
   <!-- Print styles will be applied via CSS -->
   <script src="js/builder.js"></script>
+
+  <!-- Preview Modal Logic -->
+  <script>
+    function togglePreview() {
+      let modal = document.getElementById('previewModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'previewModal';
+        modal.className = 'preview-modal';
+        
+        modal.innerHTML = `
+          <button class="preview-modal-close" onclick="togglePreview()"><i class="fas fa-times"></i></button>
+          <div class="preview-modal-content" id="previewModalContent"></div>
+          <div class="preview-modal-actions">
+            <button class="btn btn-outline" onclick="togglePreview()">Close Preview</button>
+            <button class="btn btn-primary" onclick="downloadResume()"><i class="fas fa-download"></i> Download PDF</button>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+
+      if (modal.classList.contains('active')) {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      } else {
+        const resumeNode = document.getElementById('resumePreview');
+        const clone = resumeNode.cloneNode(true);
+        clone.id = 'resumePreviewClone';
+        const content = modal.querySelector('#previewModalContent');
+        content.innerHTML = '';
+        content.appendChild(clone);
+        
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+  </script>
 </body>
 </html>

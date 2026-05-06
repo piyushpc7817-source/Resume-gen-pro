@@ -234,24 +234,5 @@
    PRINT STYLES
    ========================================= */
 @media print {
-  body { background: #fff !important; }
-  .navbar, .builder-toolbar, .form-panel,
-  .builder-header, .builder-subtitle, .preview-panel { display: none !important; }
-
-  .builder-layout { display: block !important; }
-  .preview-panel {
-    display: block !important;
-    background: transparent !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-  }
-  .resume {
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    max-width: 100% !important;
-    width: 100% !important;
-    page-break-inside: avoid;
-  }
   .resume-body { grid-template-columns: 1.3fr 1fr !important; }
-  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 }
